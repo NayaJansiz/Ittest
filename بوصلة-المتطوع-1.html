@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوصلة المتطوع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B1B12;
+    --ink-soft:#7A6552;
+    --orange:#C96A24;
+    --orange-soft:#F1D9BC;
+    --beige:#F5EAD6;
+    --beige-deep:#EAD8B8;
+    --wine:#6B2237;
+    --wine-soft:#F0D9DF;
+    --line:rgba(43,27,18,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--beige);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    line-height:1.7;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+  }
+  .app{
+    width:100%;
+    max-width:520px;
+    min-height:100vh;
+    background:var(--beige);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+  header.top{
+    padding:22px 20px 16px;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand-mark{
+    width:36px;height:36px;
+    display:flex;align-items:center;justify-content:center;
+    flex:none;
+    color:var(--ink);
+  }
+  .brand-name{
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:1.05rem;
+    letter-spacing:0.2px;
+  }
+  .brand-sub{
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    margin-top:2px;
+  }
+  .progress{
+    display:flex;
+    gap:6px;
+    margin-top:16px;
+  }
+  .progress i{
+    flex:1;
+    height:4px;
+    background:var(--beige-deep);
+    border-radius:2px;
+    overflow:hidden;
+    position:relative;
+  }
+  .progress i b{
+    display:block;
+    height:100%;
+    width:0%;
+    background:var(--ink);
+    transition:width .3s ease;
+  }
+  main{
+    flex:1;
+    padding:24px 20px 110px;
+  }
+  .screen{display:none;}
+  .screen.active{display:block;}
+  h1.hero{
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:1.5rem;
+    line-height:1.5;
+    margin:0 0 12px;
+  }
+  p.lede{
+    color:var(--ink-soft);
+    font-size:0.98rem;
+    margin:0 0 18px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px 16px;
+    margin-bottom:14px;
+  }
+  .step-label{
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:0.78rem;
+    color:var(--orange);
+    letter-spacing:0.3px;
+    margin-bottom:6px;
+  }
+  ul.plain{
+    margin:0 0 20px;
+    padding-inline-start:20px;
+    color:var(--ink-soft);
+    font-size:0.94rem;
+  }
+  ul.plain li{margin-bottom:6px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:0.88rem;color:var(--ink-soft);margin-bottom:6px;}
+  .field input, .field select{
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    font-family:inherit;
+    font-size:0.97rem;
+    background:#fff;
+    color:var(--ink);
+  }
+  .field input:focus, .field select:focus{outline:2px solid var(--orange); outline-offset:1px; border-color:var(--orange);}
+  .item{
+    border-top:1px solid var(--line);
+    padding:16px 0;
+  }
+  .item:first-child{border-top:none;padding-top:2px;}
+  .item p{
+    margin:0 0 10px;
+    font-size:0.97rem;
+  }
+  .scale{
+    display:flex;
+    gap:6px;
+  }
+  .scale label{
+    flex:1;
+    text-align:center;
+  }
+  .scale input{
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+  }
+  .scale .pill{
+    display:block;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    padding:9px 0;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .15s ease;
+    user-select:none;
+    background:#fff;
+  }
+  .scale input:checked + .pill{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:#fff;
+  }
+  .scale-ends{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .skill-group-title{
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    margin:18px 0 8px;
+  }
+  .skill-group-title:first-child{margin-top:0;}
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    border:1.5px solid var(--line);
+    border-radius:20px;
+    padding:9px 14px;
+    font-size:0.88rem;
+    cursor:pointer;
+    color:var(--ink-soft);
+    background:#fff;
+    transition:all .15s ease;
+    user-select:none;
+  }
+  .chip input{display:none;}
+  .chip.on{
+    background:var(--orange-soft);
+    border-color:var(--orange);
+    color:var(--ink);
+  }
+  .counter{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    margin-top:14px;
+  }
+  footer.nav{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:520px;
+    background:var(--beige);
+    border-top:1px solid var(--line);
+    padding:14px 20px 18px;
+    display:flex;
+    gap:10px;
+  }
+  button{
+    font-family:'IBM Plex Sans Arabic',sans-serif;
+    font-size:0.98rem;
+    font-weight:600;
+    border-radius:8px;
+    padding:13px 18px;
+    border:none;
+    cursor:pointer;
+  }
+  button:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+  .btn-primary{
+    background:var(--ink);
+    color:#fff;
+    flex:1;
+  }
+  .btn-primary:disabled{
+    background:var(--beige-deep);
+    color:var(--ink-soft);
+    cursor:not-allowed;
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink-soft);
+    border:1.5px solid var(--line);
+  }
+  /* results */
+  .badge{
+    text-align:center;
+    padding:26px 10px 22px;
+  }
+  .badge .code{
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:2.6rem;
+    letter-spacing:3px;
+    color:var(--orange);
+  }
+  .badge .desc{
+    margin-top:10px;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    max-width:400px;
+    margin-inline:auto;
+  }
+  .section-title{
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    margin:26px 0 4px;
+  }
+  .section-hint{
+    color:var(--ink-soft);
+    font-size:0.86rem;
+    margin-bottom:14px;
+  }
+  .bar-row{
+    margin-bottom:14px;
+  }
+  .bar-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.92rem;
+    margin-bottom:5px;
+  }
+  .bar-track{
+    height:9px;
+    background:var(--beige-deep);
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    background:var(--ink);
+    border-radius:5px;
+    width:0%;
+    transition:width .6s ease;
+  }
+  .bar-row.top .bar-fill{background:var(--orange);}
+  .toggle-rest{
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    font-size:0.86rem;
+    padding:4px 0;
+    cursor:pointer;
+  }
+  .private-card{
+    margin-top:30px;
+    background:var(--wine);
+    color:#fff;
+    border-radius:10px;
+    padding:20px 18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .private-card .stamp{
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:0.78rem;
+    letter-spacing:0.5px;
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:20px;
+    padding:4px 12px;
+    display:inline-block;
+    margin-bottom:10px;
+  }
+  .private-card h3{
+    font-family:'Cairo',sans-serif;
+    margin:0 0 8px;
+    font-size:1.2rem;
+  }
+  .private-card p{
+    font-size:0.9rem;
+    color:var(--wine-soft);
+    margin:0 0 16px;
+  }
+  .btn-unlock{
+    background:#fff;
+    color:var(--wine);
+    width:100%;
+  }
+  .private-body{display:none;}
+  .private-body.open{display:block;}
+  .factor{margin-bottom:16px;}
+  .factor .bar-track{background:rgba(255,255,255,0.25);}
+  .factor .bar-fill{background:#fff;}
+  .verdict{
+    background:rgba(255,255,255,0.1);
+    border-radius:8px;
+    padding:14px;
+    margin-top:6px;
+    margin-bottom:18px;
+    font-size:0.92rem;
+  }
+  .verdict b{font-family:'Cairo',sans-serif;}
+  .alerts-title{
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    margin:18px 0 10px;
+  }
+  .alert-box{
+    background:rgba(255,255,255,0.12);
+    border-inline-start:3px solid var(--orange-soft);
+    border-radius:6px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    font-size:0.88rem;
+  }
+  .alert-box .alert-title{
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:0.92rem;
+    margin-bottom:4px;
+  }
+  .alert-box .alert-action{
+    color:var(--wine-soft);
+  }
+  .restart{
+    display:block;
+    margin:34px auto 0;
+    background:none;
+    border:1.5px solid var(--line);
+    color:var(--ink-soft);
+    border-radius:8px;
+    padding:10px 20px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M15.3 8.7l-2.1 5-5 2.1 2.1-5 5-2.1z" fill="#C96A24" stroke="currentColor" stroke-width="0.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">بوصلة المتطوع</div>
+        <div class="brand-sub">اختبار شخصية وتوافق للمتطوعين</div>
+      </div>
+    </div>
+    <div class="progress" id="progressBar">
+      <i><b id="p1"></b></i><i><b id="p2"></b></i><i><b id="p3"></b></i><i><b id="p4"></b></i>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INTRO -->
+    <section class="screen active" data-screen="intro">
+      <h1 class="hero">قبل أن نبدأ، دقائق معدودة من الصدق مع النفس</h1>
+      <p class="lede">يساعدك هذا الاختبار على اكتشاف نمط شخصيتك، وأي مكتب في الاتحاد يناسبك أكثر، ويمنحك في ختامه قراءة حول مدى فاعليتك في العمل التطوعي.</p>
+      <ul class="plain">
+        <li>لا توجد إجابات صحيحة أو خاطئة، فالمطلوب أن تجيب بما يشبهك فعلاً لا بما تتمنى أن تكون عليه.</li>
+        <li>يستغرق الاختبار نحو أربع دقائق.</li>
+      </ul>
+      <div class="card">
+        <div class="step-label">ماذا يشمل الاختبار</div>
+        نمط شخصيتك، ترتيب المكاتب الأنسب لك، وقراءة حول استمراريتك وفاعليتك في العمل التطوعي.
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <section class="screen" data-screen="info">
+      <div class="step-label">بياناتك</div>
+      <h1 class="hero">بياناتك الأساسية</h1>
+      <p class="lede">تُستخدم هذه البيانات لربط النتيجة بك وبمكتبك الحالي.</p>
+      <div class="field">
+        <label for="inpName">الاسم</label>
+        <input type="text" id="inpName" placeholder="اسمك الكامل" oninput="onInfoChange()">
+      </div>
+      <div class="field">
+        <label for="inpPhone">رقم الجوال</label>
+        <input type="tel" id="inpPhone" placeholder="05xxxxxxxx" oninput="onInfoChange()">
+      </div>
+      <div class="field">
+        <label for="inpOffice">المكتب الذي تنتمي إليه حالياً</label>
+        <select id="inpOffice" onchange="onInfoChange()">
+          <option value="" disabled selected>اختر المكتب</option>
+          <option value="مكتب الموارد البشرية">مكتب الموارد البشرية</option>
+          <option value="مكتب التنظيم وقضايا الطلبة">مكتب التنظيم وقضايا الطلبة</option>
+          <option value="مكتب المتابعة والتقييم">مكتب المتابعة والتقييم</option>
+          <option value="مكتب الإعلام">مكتب الإعلام</option>
+          <option value="المكتب الأكاديمي">المكتب الأكاديمي</option>
+          <option value="مكتب الفعاليات">مكتب الفعاليات</option>
+          <option value="مكتب التدريب والتأهيل">مكتب التدريب والتأهيل</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- PERSONALITY -->
+    <section class="screen" data-screen="personality">
+      <div class="step-label">الخطوة ١ من ٣</div>
+      <h1 class="hero">كيف تتصرف عادةً؟</h1>
+      <p class="lede">حدد مدى انطباق كل عبارة عليك.</p>
+      <div id="personalityList"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="screen" data-screen="skills">
+      <div class="step-label">الخطوة ٢ من ٣</div>
+      <h1 class="hero">ما مهاراتك؟</h1>
+      <p class="lede">اختر كل ما ينطبق عليك، دون حد أقصى.</p>
+      <div id="skillsList"></div>
+      <div class="counter" id="skillsCounter">اخترت 0 — اختر أربع مهارات على الأقل</div>
+    </section>
+
+    <!-- DRIVERS -->
+    <section class="screen" data-screen="drivers">
+      <div class="step-label">الخطوة ٣ من ٤</div>
+      <h1 class="hero">ما الذي يعزز أداءك؟</h1>
+      <p class="lede">حدد مدى انطباق كل عبارة عليك؛ هذا يساعدنا على فهم ما يجعلك تستمر بفاعلية.</p>
+      <div id="driversList"></div>
+    </section>
+
+    <!-- EFFECTIVENESS -->
+    <section class="screen" data-screen="effectiveness">
+      <div class="step-label">الخطوة ٤ من ٤</div>
+      <h1 class="hero">ما مدى التزامك الفعلي في العمل التطوعي؟</h1>
+      <p class="lede">يتطلب هذا الجزء صدقاً تاماً مع نفسك.</p>
+
+      <div class="skill-group-title" style="margin-top:0;">قبل ذلك، هل تمر حالياً بأي مما يلي؟ (اختياري)</div>
+      <div class="chips" id="contextList"></div>
+
+      <div class="skill-group-title">أسئلة الالتزام</div>
+      <div id="effectivenessList"></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="screen" data-screen="results">
+      <div class="badge">
+        <div class="step-label" style="text-align:center;">نمط شخصيتك</div>
+        <div class="code" id="typeCode">----</div>
+        <div class="desc" id="typeDesc"></div>
+      </div>
+
+      <div class="section-title">المكاتب الأنسب لك</div>
+      <div class="section-hint">مرتبة من الأعلى توافقاً، بناءً على شخصيتك ومهاراتك معاً.</div>
+      <div id="deptBars"></div>
+      <button class="toggle-rest" id="toggleRest">عرض بقية المكاتب</button>
+
+      <div class="private-card">
+        <div class="stamp">قراءة شخصية</div>
+        <h3>مؤشر فاعليتك الحالية</h3>
+        <p>يمنحك هذا الجزء صورة أوضح عن حالتك الحالية في الالتزام والاستمرارية، مع تنبيهات إن وُجدت وإجراءات مقترحة للتعامل معها. هذا مؤشر لحالتك الآن، لا حكم ثابت عليك.</p>
+        <button class="btn-unlock" id="unlockBtn">عرض النتيجة</button>
+        <div class="private-body" id="privateBody">
+          <div class="section-title" style="font-size:0.95rem;color:#fff;margin-top:0;">مؤشر الفاعلية الحالية</div>
+          <div id="factorsContainer"></div>
+          <div class="verdict" id="verdictBox"></div>
+          <div class="alerts-title">عوامل قد تؤثر في استمرارية فاعليتك</div>
+          <div id="alertsContainer"></div>
+        </div>
+      </div>
+
+      <button class="restart" id="restartBtn">ابدأ الاختبار من جديد</button>
+    </section>
+
+  </main>
+
+  <footer class="nav" id="navBar">
+    <button class="btn-ghost" id="backBtn">رجوع</button>
+    <button class="btn-primary" id="nextBtn">ابدأ الاختبار</button>
+  </footer>
+
+</div>
+
+<script>
+// ---------- DATA ----------
+const personalityItems = [
+  {id:'e1', dim:'EI', dir:1,  text:'أستمد طاقتي من التواجد وسط مجموعة كبيرة ونشاط اجتماعي مستمر.'},
+  {id:'e2', dim:'EI', dir:1,  text:'أفضّل التفكير بصوت عالٍ مع الفريق بدل التخطيط منفرداً.'},
+  {id:'i1', dim:'EI', dir:-1, text:'أحتاج وقتاً منفرداً لاستعادة تركيزي بعد يوم مليء باللقاءات.'},
+  {id:'i2', dim:'EI', dir:-1, text:'أفضّل العمل ضمن فريق صغير جداً أو منفرداً على قيادة حشد كبير.'},
+
+  {id:'s1', dim:'SN', dir:-1, text:'أهتم بالتفاصيل الدقيقة والخطوات العملية أكثر من الأفكار الكبرى.'},
+  {id:'s2', dim:'SN', dir:-1, text:'أفضّل اتباع طريقة مجرّبة تعمل على تجربة أسلوب جديد غير مؤكد.'},
+  {id:'n1', dim:'SN', dir:1,  text:'أستمتع بربط الأفكار المتفرقة لأرى الصورة الكبرى.'},
+  {id:'n2', dim:'SN', dir:1,  text:'أميل إلى اقتراح حلول وأفكار جديدة حتى لو لم تُختبر من قبل.'},
+
+  {id:'t1', dim:'TF', dir:-1, text:'أتخذ قراراتي بناءً على المنطق والمعطيات أكثر من مشاعر الأشخاص المعنيين.'},
+  {id:'t2', dim:'TF', dir:-1, text:'لا أتردد في توجيه نقد مباشر إذا احتاج العمل تحسيناً.'},
+  {id:'f1', dim:'TF', dir:1,  text:'أضع مشاعر واحتياجات فريقي في مقدمة اهتماماتي عند اتخاذ القرار.'},
+  {id:'f2', dim:'TF', dir:1,  text:'أفضّل صياغة الملاحظات بلطف حتى لو استغرق ذلك وقتاً أطول.'},
+
+  {id:'j1', dim:'JP', dir:-1, text:'أشعر بارتياح أكبر عندما تكون الخطة والجدول الزمني واضحين مسبقاً.'},
+  {id:'j2', dim:'JP', dir:-1, text:'أنجز مهامي قبل موعدها النهائي بفترة كافية عادةً.'},
+  {id:'p1', dim:'JP', dir:1,  text:'أتكيف بسهولة مع تغييرات اللحظة الأخيرة في الخطة.'},
+  {id:'p2', dim:'JP', dir:1,  text:'أفضّل ترك الخيارات مفتوحة على الالتزام بجدول صارم مبكراً.'}
+];
+
+const scaleLabels = ['غير موافق تماماً','غير موافق','محايد','موافق','موافق تماماً'];
+
+// مهارات شخصية وتقنية عامة، كل مهارة لها وزن نسبي تجاه المكاتب المرتبطة بها، ومنها يُستنتج المكتب الأنسب
+const softSkills = [
+  {id:'s1', text:'تحفيز الآخرين ورفع معنوياتهم', weights:{hr:1.0, training:0.4}},
+  {id:'s2', text:'حل النزاعات والوساطة بين الأطراف', weights:{hr:1.0, org:0.4}},
+  {id:'s3', text:'الإقناع والتفاوض', weights:{media:0.6, hr:0.5}},
+  {id:'s4', text:'القيادة وتحمل المسؤولية تحت الضغط', weights:{events:1.0, hr:0.3}},
+  {id:'s5', text:'الدقة والانضباط في العمل الإداري', weights:{followup:1.0, org:0.5, academic:0.3}},
+  {id:'s6', text:'التعاطف والاستماع الفعّال', weights:{hr:0.8, academic:0.5}},
+  {id:'s7', text:'التفكير التحليلي وحل المشكلات', weights:{org:1.0, followup:0.5}},
+  {id:'s8', text:'التواصل أمام الجمهور وتيسير النقاشات', weights:{training:1.0, media:0.4}},
+  {id:'s9', text:'الإبداع وتوليد أفكار جديدة', weights:{media:0.8, training:0.5}},
+  {id:'s10', text:'الصبر والمتابعة على المدى الطويل', weights:{academic:0.8, followup:0.6}},
+  {id:'s11', text:'المرونة والتكيف مع المستجدات', weights:{events:0.7, media:0.4}}
+];
+
+const hardSkills = [
+  {id:'h1', text:'الكتابة والتحرير', weights:{media:1.0}},
+  {id:'h2', text:'التصميم الغرافيكي', weights:{media:1.0}},
+  {id:'h3', text:'التصوير والمونتاج', weights:{media:0.9}},
+  {id:'h4', text:'إدارة منصات التواصل الاجتماعي', weights:{media:0.9}},
+  {id:'h5', text:'إعداد التقارير وتحليل البيانات', weights:{followup:1.0, hr:0.4}},
+  {id:'h6', text:'الأرشفة وتنظيم الملفات', weights:{followup:0.9}},
+  {id:'h7', text:'معرفة الأنظمة واللوائح الطلابية', weights:{org:1.0}},
+  {id:'h8', text:'تخطيط الفعاليات والتنسيق اللوجستي', weights:{events:1.0}},
+  {id:'h9', text:'تصميم البرامج التدريبية', weights:{training:1.0}},
+  {id:'h10', text:'التنسيق مع جهات ومدربين خارجيين', weights:{training:0.8}},
+  {id:'h11', text:'متابعة المقررات والتواصل الأكاديمي', weights:{academic:1.0}}
+];
+
+const allSkills = softSkills.concat(hardSkills);
+
+const departments = {
+  hr:        {name:'مكتب الموارد البشرية',          dims:{EI:0.3, SN:0.0, TF:0.6, JP:-0.3}},
+  org:       {name:'مكتب التنظيم وقضايا الطلبة',     dims:{EI:-0.2,SN:-0.5,TF:-0.5,JP:-0.6}},
+  followup:  {name:'مكتب المتابعة والتقييم',         dims:{EI:-0.5,SN:-0.6,TF:-0.3,JP:-0.7}},
+  media:     {name:'مكتب الإعلام',                   dims:{EI:0.4, SN:0.5, TF:0.2, JP:0.4}},
+  academic:  {name:'المكتب الأكاديمي',                dims:{EI:-0.1,SN:-0.4,TF:-0.4,JP:-0.5}},
+  events:    {name:'مكتب الفعاليات',                  dims:{EI:0.7, SN:-0.1,TF:-0.1,JP:0.3}},
+  training:  {name:'مكتب التدريب والتأهيل',           dims:{EI:0.5, SN:0.4, TF:0.1, JP:0.2}}
+};
+
+// أسئلة الفاعلية: عبارات إيجابية وأخرى تكشف مؤشرات الخطر (isRisk) موزعة على خمسة عوامل
+// category: person (سمة شخصية) / circumstance (ظروف خارجية) / environment (بيئة العمل التطوعي)
+const effectivenessItems = [
+  {id:'m1', factor:'motivation', isRisk:false, category:'person', text:'أحافظ على حماسي للتطوع حتى بعد مرور فترة طويلة على الانضمام.'},
+  {id:'m2', factor:'motivation', isRisk:false, category:'person', text:'دافعي للتطوع نابع من رغبة حقيقية في المساهمة، لا من ضغط اجتماعي فقط.'},
+  {id:'m3', factor:'motivation', isRisk:true,  category:'person', text:'ألاحظ أن حماسي يتراجع بسرعة بعد بداية أي مهمة تطوعية جديدة.'},
+
+  {id:'b1', factor:'balance', isRisk:false, category:'person', text:'أوازن بين التزاماتي الدراسية والتطوع دون أن يتراكم الإرهاق.'},
+  {id:'b2', factor:'balance', isRisk:false, category:'person', text:'أفي بالمواعيد النهائية للمهام التطوعية دون تذكير متكرر.'},
+  {id:'b3', factor:'balance', isRisk:true,  category:'person', text:'أؤجل المهام التطوعية باستمرار حتى قرب الموعد النهائي أو بعده.'},
+
+  {id:'cw1',factor:'workload', isRisk:true,  category:'circumstance', text:'انشغالي بالدراسة أو التزامات أخرى يمنعني غالباً من إنجاز مهامي التطوعية في وقتها.'},
+  {id:'cw2',factor:'workload', isRisk:true,  category:'circumstance', text:'أتلقى من المهام التطوعية أكثر مما أستطيع إدارته في الوقت نفسه.'},
+
+  {id:'c1', factor:'communication', isRisk:false, category:'person', text:'أخبر المسؤول عني بصراحة عندما تتعارض التزاماتي مع مهمة تطوعية.'},
+  {id:'c2', factor:'communication', isRisk:true,  category:'person', text:'أتجنب الرد على رسائل المسؤول عني عندما أتأخر في إنجاز مهمة.'},
+
+  {id:'env1',factor:'support', isRisk:false, category:'environment', text:'أعرف بوضوح ما هو متوقع مني بالضبط في مهامي التطوعية.'},
+  {id:'env2',factor:'support', isRisk:false, category:'environment', text:'أحصل على متابعة كافية من المسؤول عني عندما أحتاج إلى ذلك.'},
+
+  {id:'fb1', factor:'feedback', isRisk:false, category:'person', text:'أتقبل الملاحظات النقدية حول أدائي دون أن أنسحب أو أشعر بإحباط شديد.'},
+  {id:'fb2', factor:'feedback', isRisk:true,  category:'person', text:'أشعر باستياء شديد أو أفكر بالانسحاب عند تلقي نقد لعملي.'},
+
+  {id:'i1', factor:'initiative', isRisk:false, category:'person', text:'أبادر بتنفيذ الخطوة التالية دون انتظار تكليف مباشر في كل مرة.'},
+  {id:'i2', factor:'initiative', isRisk:true,  category:'person', text:'أتوقف عن العمل تماماً إن لم يتابعني أحد أو يذكّرني بالمهمة.'}
+];
+
+// محركات الفاعلية: ما الذي يجعل استمرارية المتطوع أقوى
+const driverItems = [
+  {id:'dr1', driver:'clarity',      text:'أنجز عملي بأفضل شكل عندما تكون المهمة المطلوبة مني واضحة ومحددة.'},
+  {id:'dr2', driver:'autonomy',     text:'أفضّل أن تُترك لي مساحة لاتخاذ القرار في كيفية تنفيذ المهمة.'},
+  {id:'dr3', driver:'recognition',  text:'أعمل بحافز أكبر عندما أشعر أن جهدي يُقدَّر ويُعترف به.'},
+  {id:'dr4', driver:'teamwork',     text:'أنجز أفضل ضمن فريق أتعاون معه، لا بمعزل عن الآخرين.'},
+  {id:'dr5', driver:'fastfeedback', text:'أستفيد كثيراً من ملاحظات سريعة على عملي بدل الانتظار طويلاً.'},
+  {id:'dr6', driver:'interest',     text:'يزداد التزامي عندما ترتبط المهمة باهتمام حقيقي لدي.'}
+];
+
+const driverMeta = {
+  clarity:      {name:'وضوح المهمة'},
+  autonomy:     {name:'الاستقلالية'},
+  recognition:  {name:'التقدير'},
+  teamwork:     {name:'العمل الجماعي'},
+  fastfeedback: {name:'سرعة الحصول على الملاحظات'},
+  interest:     {name:'ارتباط المهمة بالاهتمام'}
+};
+
+// ظروف حالية اختيارية، تساعد على تمييز مخاطر الشخص عن مخاطر الظروف والبيئة
+const contextTags = [
+  {id:'ctx1', text:'ضغط دراسي كبير حالياً', bucket:'circumstance'},
+  {id:'ctx2', text:'كثرة الالتزامات خارج التطوع', bucket:'circumstance'},
+  {id:'ctx3', text:'عدم وضوح دوري أو مهامي بدقة', bucket:'circumstance'},
+  {id:'ctx4', text:'ضعف التواصل مع المسؤول المباشر', bucket:'environment'},
+  {id:'ctx5', text:'عدم وجود متابعة كافية من فريقي', bucket:'environment'},
+  {id:'ctx6', text:'شعور بأن المهام الموكلة لا تناسب مهاراتي', bucket:'environment'}
+];
+
+const factorMeta = {
+  motivation:    {name:'الدافعية واستمرارية الحماس', category:'person', alertTitle:'تنبيه: حماسك قد يتراجع سريعاً بعد بداية المهمة.', action:'اختر مهامّ مرتبطة باهتمام حقيقي لديك، وحدد لنفسك أهدافاً قصيرة قابلة للإنجاز لتجديد حماسك بشكل دوري.'},
+  balance:       {name:'إدارة الوقت والتوازن', category:'person', alertTitle:'تنبيه: إدارة وقتك بين الدراسة والتطوع قد تحتاج ضبطاً أكبر.', action:'حدد مسبقاً عدد الساعات الأسبوعية التي يمكنك تخصيصها للتطوع، وأخبر مسؤولك بجدولك المزدحم مبكراً بدل التأجيل.'},
+  workload:      {name:'ضغط الالتزامات والظروف الحالية', category:'circumstance', alertTitle:'تنبيه: عبء التزاماتك الحالية قد يفوق طاقتك الزمنية المتاحة للتطوع.', action:'راجع مع مسؤولك إمكانية تعديل حجم المهام المسندة إليك مؤقتاً، وأخبره بفترات انشغالك مسبقاً حتى تُوزَّع المهام بواقعية أكبر.'},
+  communication: {name:'التواصل عند التعارض', category:'person', alertTitle:'تنبيه: قد تتجنب التواصل عند حدوث تعارض أو تأخير.', action:'تواصل فور شعورك بأي تعارض ولو برسالة قصيرة؛ الشفافية المبكرة تحمي علاقتك بفريقك أكثر من الصمت.'},
+  support:       {name:'وضوح الدور ودعم المتابعة', category:'environment', alertTitle:'تنبيه: قد تحتاج وضوحاً أكبر لدورك أو متابعة أكثر انتظاماً من المسؤول عنك.', action:'اطلب من مسؤولك توضيح التوقعات والمهام بدقة أكبر، ولا تتردد في طلب جلسة متابعة دورية قصيرة إن لم تكن موجودة أصلاً.'},
+  feedback:      {name:'تقبل الملاحظات', category:'person', alertTitle:'تنبيه: النقد قد يؤثر عليك بشكل كبير.', action:'تدرّب على الفصل بين النقد الموجه للعمل والحكم على شخصك، واطلب توضيحاً محدداً بدل الانسحاب الفوري.'},
+  initiative:    {name:'المبادرة والاستقلالية', category:'person', alertTitle:'تنبيه: قد تعتمد كثيراً على التذكير والمتابعة المباشرة.', action:'جرّب تحديد خطوة تالية بنفسك في نهاية كل مهمة قبل أن يطلبها منك أحد.'}
+};
+
+const categoryMeta = {
+  person:      {name:'عوامل شخصية'},
+  circumstance:{name:'ظروف'},
+  environment: {name:'عوامل تنظيمية'}
+};
+
+// يربط قيمة قائمة "المكتب الحالي" بمفتاح المكتب الداخلي المستخدم في departments
+const officeToKey = {
+  'مكتب الموارد البشرية': 'hr',
+  'مكتب التنظيم وقضايا الطلبة': 'org',
+  'مكتب المتابعة والتقييم': 'followup',
+  'مكتب الإعلام': 'media',
+  'المكتب الأكاديمي': 'academic',
+  'مكتب الفعاليات': 'events',
+  'مكتب التدريب والتأهيل': 'training'
+};
+
+const dimPhrase = {
+  EI:{pos:'تستمد طاقتك من التفاعل الاجتماعي المكثف', neg:'تستعيد طاقتك في الهدوء والعمل المركّز'},
+  SN:{pos:'تفكر بالصورة الكبرى وتحب الأفكار الجديدة', neg:'تركّز على التفاصيل والخطوات العملية'},
+  TF:{pos:'تضع مشاعر فريقك في صميم قراراتك', neg:'تتخذ قراراتك بالمنطق والمعطيات أولاً'},
+  JP:{pos:'تتكيف بمرونة مع المستجدات', neg:'تعمل براحة أكبر بخطة وجدول واضحين'}
+};
+
+// ---------- GOOGLE FORMS WEBHOOK (بديل لا يحتاج أي تفويض OAuth) ----------
+// ١) أنشئ Google Form بأسئلة نصية قصيرة بنفس ترتيب FORM_ENTRY_MAP أدناه، واربطه بشيت.
+// ٢) من قائمة الفورم (⋮) اختر Get pre-filled link، عبّئ قيماً تجريبية، وانسخ الرابط الناتج.
+// ٣) انسخ كل رمز entry.xxxxxxxxx من ذلك الرابط وضعه في مكانه الصحيح أدناه.
+// ٤) خذ رابط الفورم الأساسي وغيّر النهاية من viewform إلى formResponse، وضعه في GOOGLE_FORM_URL.
+// ملاحظة: adminNote وriskNote لا يُعرضان للطالب على الإطلاق، ويُرسلان فقط للمتابعة الإدارية.
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfSQftqRjZPCXJqAQM2dtX8cehTv20Iy4ErQxfom3AGBIGvOg/formResponse";
+
+const FORM_ENTRY_MAP = {
+  name:              "entry.1255052556",
+  phone:             "entry.964704235",
+  office:            "entry.286108598",
+  typeCode:          "entry.532751657",
+  topDept1:          "entry.375517888",
+  topDept1Score:     "entry.286673257",
+  topDept2:          "entry.224193472",
+  topDept2Score:     "entry.2099641989",
+  motivationScore:   "entry.1178939050",
+  balanceScore:      "entry.20731731",
+  workloadScore:     "entry.1010566521",
+  communicationScore:"entry.450477203",
+  supportScore:      "entry.937068663",
+  feedbackScore:     "entry.156715106",
+  initiativeScore:   "entry.415404947",
+  overallScore:      "entry.722787286",
+  verdictLabel:      "entry.1533695406",
+  riskNote:          "entry.1956153976",
+  adminNote:         "entry.2088850699",
+  driversNote:          "entry.121041313",
+  actionsNote:          "entry.537261284",
+  needsNote:            "entry.929783207",
+  dependabilityNote:    "entry.1270167800",
+  independenceNote:     "entry.1380789211",
+  followUpStyle:        "entry.1734291413",
+  currentOfficeFitNote: "entry.880135428",
+  officeGapNote:        "entry.196144941"
+};
+
+function sendToSheet(payload){
+  if(!GOOGLE_FORM_URL || GOOGLE_FORM_URL.indexOf('ضع_معرف_الفورم_هنا') !== -1) return; // لم يُضبط الرابط بعد
+  const body = new URLSearchParams();
+  Object.keys(payload).forEach(key=>{
+    const entryId = FORM_ENTRY_MAP[key];
+    if(entryId && entryId.indexOf('XXXXXXXXX')===-1) body.append(entryId, payload[key]);
+  });
+  fetch(GOOGLE_FORM_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+    body: body
+  }).catch(()=>{ /* فشل الإرسال لا يعطل عرض النتيجة للطالب */ });
+}
+
+// ---------- STATE ----------
+const screens = ['intro','info','personality','skills','drivers','effectiveness','results'];
+let screenIndex = 0;
+let userInfo = {name:'', phone:'', office:''};
+let pAnswers = {};
+let selectedSkills = new Set();
+let dAnswers = {};
+let selectedContext = new Set();
+let eAnswers = {};
+
+function onInfoChange(){
+  userInfo.name = document.getElementById('inpName').value.trim();
+  userInfo.phone = document.getElementById('inpPhone').value.trim();
+  userInfo.office = document.getElementById('inpOffice').value;
+  updateNextState();
+}
+
+// ---------- RENDER FORMS ----------
+function renderLikert(container, items, answers, groupPrefix){
+  container.innerHTML = '';
+  items.forEach(item=>{
+    const div = document.createElement('div');
+    div.className='item';
+    const scaleHtml = scaleLabels.map((lab,idx)=>{
+      const v = idx+1;
+      return `<label><input type="radio" name="${groupPrefix}_${item.id}" value="${v}" onchange="onLikert('${groupPrefix}','${item.id}',${v})"><span class="pill">${v}</span></label>`;
+    }).join('');
+    div.innerHTML = `<p>${item.text}</p><div class="scale">${scaleHtml}</div>
+      <div class="scale-ends"><span>غير موافق</span><span>موافق</span></div>`;
+    container.appendChild(div);
+  });
+}
+
+function renderSkills(){
+  const container = document.getElementById('skillsList');
+  container.innerHTML='';
+
+  const softTitle = document.createElement('div');
+  softTitle.className='skill-group-title';
+  softTitle.textContent='المهارات الشخصية';
+  container.appendChild(softTitle);
+
+  const softChips = document.createElement('div');
+  softChips.className='chips';
+  softSkills.forEach(tag=> softChips.appendChild(buildChip(tag)));
+  container.appendChild(softChips);
+
+  const hardTitle = document.createElement('div');
+  hardTitle.className='skill-group-title';
+  hardTitle.textContent='المهارات التقنية';
+  container.appendChild(hardTitle);
+
+  const hardChips = document.createElement('div');
+  hardChips.className='chips';
+  hardSkills.forEach(tag=> hardChips.appendChild(buildChip(tag)));
+  container.appendChild(hardChips);
+}
+
+function buildChip(tag){
+  const label = document.createElement('label');
+  label.className='chip';
+  label.id='chip_'+tag.id;
+  label.innerHTML = `<input type="checkbox" onchange="onSkillToggle('${tag.id}')">${tag.text}`;
+  return label;
+}
+
+function renderContext(){
+  const container = document.getElementById('contextList');
+  container.innerHTML='';
+  contextTags.forEach(tag=>{
+    const label = document.createElement('label');
+    label.className='chip';
+    label.id='ctxchip_'+tag.id;
+    label.innerHTML = `<input type="checkbox" onchange="onContextToggle('${tag.id}')">${tag.text}`;
+    container.appendChild(label);
+  });
+}
+
+function onContextToggle(id){
+  const chip = document.getElementById('ctxchip_'+id);
+  if(selectedContext.has(id)){ selectedContext.delete(id); chip.classList.remove('on'); }
+  else { selectedContext.add(id); chip.classList.add('on'); }
+}
+
+function onLikert(group, id, value){
+  if(group==='p') pAnswers[id]=value;
+  if(group==='d') dAnswers[id]=value;
+  if(group==='e') eAnswers[id]=value;
+  updateNextState();
+}
+
+function onSkillToggle(id){
+  const chip = document.getElementById('chip_'+id);
+  if(selectedSkills.has(id)){ selectedSkills.delete(id); chip.classList.remove('on'); }
+  else { selectedSkills.add(id); chip.classList.add('on'); }
+  document.getElementById('skillsCounter').textContent = `اخترت ${selectedSkills.size} — اختر أربع مهارات على الأقل`;
+  updateNextState();
+}
+
+// ---------- NAV ----------
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.dataset.screen===name));
+  const nextBtn = document.getElementById('nextBtn');
+  const backBtn = document.getElementById('backBtn');
+  const navBar = document.getElementById('navBar');
+
+  if(name==='intro'){ nextBtn.textContent='ابدأ الاختبار'; backBtn.style.visibility='hidden'; navBar.style.display='flex'; }
+  else if(name==='results'){ navBar.style.display='none'; }
+  else { nextBtn.textContent='التالي'; backBtn.style.visibility='visible'; navBar.style.display='flex'; }
+
+  const stepOf = {personality:0, skills:1, drivers:2, effectiveness:3};
+  ['p1','p2','p3','p4'].forEach((id,i)=>{
+    const bar = document.getElementById(id);
+    if(name in stepOf){
+      if(i < stepOf[name]) bar.style.width='100%';
+      else if(i === stepOf[name]) bar.style.width='50%';
+      else bar.style.width='0%';
+    } else if(name==='results'){ bar.style.width='100%'; }
+    else { bar.style.width='0%'; }
+  });
+  updateNextState();
+}
+
+function updateNextState(){
+  const name = screens[screenIndex];
+  const nextBtn = document.getElementById('nextBtn');
+  if(name==='info'){
+    nextBtn.disabled = !(userInfo.name && userInfo.phone.length>=8 && userInfo.office);
+  } else if(name==='personality'){
+    nextBtn.disabled = Object.keys(pAnswers).length < personalityItems.length;
+  } else if(name==='skills'){
+    nextBtn.disabled = selectedSkills.size < 4;
+  } else if(name==='drivers'){
+    nextBtn.disabled = Object.keys(dAnswers).length < driverItems.length;
+  } else if(name==='effectiveness'){
+    nextBtn.disabled = Object.keys(eAnswers).length < effectivenessItems.length;
+  } else {
+    nextBtn.disabled = false;
+  }
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(screenIndex === screens.length-1) return;
+  screenIndex++;
+  if(screens[screenIndex]==='results') computeAndRenderResults();
+  showScreen(screens[screenIndex]);
+  window.scrollTo(0,0);
+});
+
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  if(screenIndex===0) return;
+  screenIndex--;
+  showScreen(screens[screenIndex]);
+  window.scrollTo(0,0);
+});
+
+document.getElementById('restartBtn').addEventListener('click', ()=>{
+  pAnswers={}; selectedSkills=new Set(); dAnswers={}; selectedContext=new Set(); eAnswers={};
+  document.getElementById('privateBody').classList.remove('open');
+  document.getElementById('unlockBtn').textContent='عرض النتيجة';
+  userInfo = {name:'', phone:'', office:''};
+  document.getElementById('inpName').value='';
+  document.getElementById('inpPhone').value='';
+  document.getElementById('inpOffice').selectedIndex=0;
+  renderSkills();
+  renderContext();
+  renderLikert(document.getElementById('personalityList'), personalityItems, pAnswers, 'p');
+  renderLikert(document.getElementById('driversList'), driverItems, dAnswers, 'd');
+  renderLikert(document.getElementById('effectivenessList'), effectivenessItems, eAnswers, 'e');
+  screenIndex=0;
+  document.getElementById('navBar').style.display='flex';
+  showScreen('intro');
+  window.scrollTo(0,0);
+});
+
+document.getElementById('unlockBtn').addEventListener('click', ()=>{
+  const body = document.getElementById('privateBody');
+  const open = body.classList.toggle('open');
+  document.getElementById('unlockBtn').textContent = open ? 'إخفاء النتيجة' : 'عرض النتيجة';
+});
+
+document.getElementById('toggleRest').addEventListener('click', function(){
+  const hidden = document.querySelectorAll('.bar-row.hidden');
+  const show = this.textContent.includes('عرض');
+  hidden.forEach(el=>el.style.display = show ? 'block' : 'none');
+  this.textContent = show ? 'إخفاء بقية المكاتب' : 'عرض بقية المكاتب';
+});
+
+// ---------- COMPUTE ----------
+function computeDims(answers, items){
+  const sums = {EI:0,SN:0,TF:0,JP:0};
+  const counts = {EI:0,SN:0,TF:0,JP:0};
+  items.forEach(it=>{
+    const v = answers[it.id];
+    sums[it.dim] += it.dir*(v-3);
+    counts[it.dim] += 2;
+  });
+  const dims = {};
+  Object.keys(sums).forEach(k=> dims[k] = sums[k]/counts[k]);
+  return dims;
+}
+
+function computeAndRenderResults(){
+  const userDims = computeDims(pAnswers, personalityItems);
+
+  const code = (userDims.EI>=0?'E':'I') + (userDims.SN>=0?'N':'S') + (userDims.TF>=0?'F':'T') + (userDims.JP>=0?'P':'J');
+  document.getElementById('typeCode').textContent = code;
+  const desc = 'أنت شخص ' +
+    dimPhrase.EI[userDims.EI>=0?'pos':'neg'] + '، ' +
+    dimPhrase.SN[userDims.SN>=0?'pos':'neg'] + '، ' +
+    dimPhrase.TF[userDims.TF>=0?'pos':'neg'] + '، و' +
+    dimPhrase.JP[userDims.JP>=0?'pos':'neg'] + '.';
+  document.getElementById('typeDesc').textContent = desc;
+
+  // توافق المكاتب: مزيج من الشخصية والمهارات العامة الموزونة
+  const scored = Object.keys(departments).map(key=>{
+    const dept = departments[key];
+    let sq = 0;
+    ['EI','SN','TF','JP'].forEach(d=>{ sq += Math.pow(userDims[d]-dept.dims[d],2); });
+    const dist = Math.sqrt(sq);
+    const personalitySim = Math.max(0, 1 - dist/4);
+
+    const maxPossible = allSkills.reduce((acc,sk)=> acc + (sk.weights[key]||0), 0);
+    const selectedSum = allSkills.reduce((acc,sk)=> acc + (selectedSkills.has(sk.id) ? (sk.weights[key]||0) : 0), 0);
+    const skillSim = maxPossible ? selectedSum/maxPossible : 0;
+
+    const matchedSkills = allSkills.filter(sk=> selectedSkills.has(sk.id) && (sk.weights[key]||0) > 0);
+
+    const finalScore = personalitySim*0.6 + skillSim*0.4;
+    return {key, name:dept.name, score: Math.round(finalScore*100), matchedSkills};
+  }).sort((a,b)=>b.score-a.score);
+
+  const barsContainer = document.getElementById('deptBars');
+  barsContainer.innerHTML='';
+  scored.forEach((d,i)=>{
+    const row = document.createElement('div');
+    row.className = 'bar-row' + (i===0?' top':'') + (i>=3?' hidden':'');
+    if(i>=3) row.style.display='none';
+    row.innerHTML = `<div class="bar-top"><span>${d.name}</span><span>${d.score}%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>`;
+    barsContainer.appendChild(row);
+    setTimeout(()=>{ row.querySelector('.bar-fill').style.width = d.score+'%'; }, 50);
+  });
+  document.getElementById('toggleRest').textContent='عرض بقية المكاتب';
+
+  // حساب كل عوامل الفاعلية (شخصية/ظروف/تنظيمية)، مع عكس ترميز عبارات الخطر
+  const factorKeys = Object.keys(factorMeta);
+  const factorScores = {};
+  factorKeys.forEach(fk=>{
+    const list = effectivenessItems.filter(it=>it.factor===fk);
+    const sum = list.reduce((acc,it)=>{
+      const v = eAnswers[it.id];
+      const adjusted = it.isRisk ? (6-v) : v;
+      return acc + (adjusted-1);
+    },0);
+    factorScores[fk] = Math.round((sum/(list.length*4))*100);
+  });
+  const overall = Math.round(factorKeys.reduce((a,k)=>a+factorScores[k],0)/factorKeys.length);
+
+  const factorsContainer = document.getElementById('factorsContainer');
+  factorsContainer.innerHTML='';
+  factorKeys.forEach(fk=>{
+    const div = document.createElement('div');
+    div.className='factor';
+    div.innerHTML = `<div class="bar-top"><span>${factorMeta[fk].name}</span><span>${factorScores[fk]}%</span></div>
+      <div class="bar-track"><div class="bar-fill"></div></div>`;
+    factorsContainer.appendChild(div);
+    setTimeout(()=>{ div.querySelector('.bar-fill').style.width = factorScores[fk]+'%'; }, 50);
+  });
+
+  let verdict, verdictLabel;
+  if(overall>=75){
+    verdictLabel = 'فاعل';
+    verdict = `<b>فاعل حالياً بوضوح.</b> استمراريتك والتزامك أساس قوي — حافظ عليه، وانتبه لأخذ فترات راحة حتى لا يتحول الحماس إلى إرهاق.`;
+  } else if(overall>=50){
+    verdictLabel = 'فاعل بشروط';
+    verdict = `<b>فاعل بشروط.</b> عندك أساس جيد، لكن نقطة أو اثنتين تحتاج انتباهاً واعياً منك حتى لا تتراجع فاعليتك مع الوقت.`;
+  } else {
+    verdictLabel = 'يحتاج دعم ومتابعة';
+    verdict = `<b>هذه فرصة لإعادة النظر، لا حكم نهائي.</b> تشير النتيجة إلى صعوبة حالية في الاستمرارية أو التوازن، وهذا طبيعي في ظروف كثيرة كالانشغال الدراسي أو عدم وضوح الدور.`;
+  }
+  document.getElementById('verdictBox').innerHTML = verdict;
+
+  // محركات الفاعلية (للمسؤول فقط): ترتيب تنازلي لكل المحركات مع نسبها
+  const driverScores = {};
+  driverItems.forEach(it=>{ driverScores[it.driver] = (dAnswers[it.id]-1)*25; });
+  const driverKeysSorted = Object.keys(driverScores).sort((a,b)=>driverScores[b]-driverScores[a]);
+  const topDrivers = driverKeysSorted.slice(0,2);
+  const driversNote = 'الأبرز: ' + topDrivers.map(k=>driverMeta[k].name).join('، ')
+    + ' | التفصيل: ' + driverKeysSorted.map(k=>driverMeta[k].name+' '+driverScores[k]+'%').join('، ');
+
+
+
+  const triggered = factorKeys.filter(fk=>factorScores[fk] < 50);
+  const alertsContainer = document.getElementById('alertsContainer');
+  alertsContainer.innerHTML='';
+  if(triggered.length){
+    triggered.forEach(fk=>{
+      const box = document.createElement('div');
+      box.className='alert-box';
+      box.innerHTML = `<div class="alert-title">${factorMeta[fk].alertTitle}</div><div class="alert-action">${factorMeta[fk].action}</div>`;
+      alertsContainer.appendChild(box);
+    });
+  } else {
+    const box = document.createElement('div');
+    box.className='alert-box';
+    box.innerHTML = `<div class="alert-title">لا توجد مؤشرات خطر واضحة حالياً.</div><div class="alert-action">استمر على النهج نفسه، ولا تنسَ أخذ فترات راحة دورية حتى تحافظ على هذا المستوى.</div>`;
+    alertsContainer.appendChild(box);
+  }
+
+  const topDept = scored[0];
+  const adminNote = topDept && topDept.matchedSkills.length
+    ? 'أبرز مهاراته المرتبطة بـ' + topDept.name + ': ' + topDept.matchedSkills.map(s=>s.text).join('، ')
+    : '';
+
+  // تصنيف عوامل انخفاض الفاعلية إلى شخصية / ظروف / تنظيمية، مع دمج الظروف الاختيارية المُختارة
+  const riskGroups = {person:[], circumstance:[], environment:[]};
+  triggered.forEach(fk=> riskGroups[factorMeta[fk].category].push(factorMeta[fk].name));
+  contextTags.forEach(c=>{ if(selectedContext.has(c.id)) riskGroups[c.bucket].push(c.text); });
+
+  const riskNote = Object.keys(categoryMeta).map(catKey=>{
+    const items = riskGroups[catKey];
+    return categoryMeta[catKey].name + ': ' + (items.length ? items.join('، ') : 'لا يوجد');
+  }).join(' | ');
+
+  // إجراءات عملية مقترحة للمسؤول لكل عامل خطر مُفعّل
+  const actionsNote = triggered.map(fk=>factorMeta[fk].name+': '+factorMeta[fk].action).join(' || ');
+
+  // احتياجات المتطوع: توصية مختصرة مشتقة من العوامل المُفعّلة والظروف المختارة
+  const needsMap = {
+    motivation:'تحفيز واهتمام بمهام قريبة من اهتماماته',
+    initiative:'استقلالية أكبر أو فرص لقيادة مبادرات',
+    feedback:'تغذية راجعة قصيرة ولطيفة ومباشرة',
+    balance:'وضوح في المهام وجدولة تراعي انشغالاته',
+    workload:'تخفيف عبء المهام أو جدولة أكثر واقعية لوقته المتاح',
+    communication:'متابعة دورية وتواصل استباقي من المسؤول',
+    support:'وضوح أكبر في المهام والدور، ومتابعة أقرب من المسؤول'
+  };
+  let needs = triggered.map(fk=>needsMap[fk]);
+  if(selectedContext.has('ctx3')) needs.push('وضوح أكبر في المهام والدور');
+  if(selectedContext.has('ctx5')) needs.push('متابعة أقرب من فريقه');
+  if(selectedContext.has('ctx6')) needs.push('إسناد مهام أقرب لمهاراته');
+  needs = [...new Set(needs)];
+  const needsNote = needs.length ? needs.join('، ') : 'لا توجد احتياجات ملحّة حالياً، الاستمرار على النهج الحالي كافٍ';
+
+  // الاعتمادية: الالتزام وإنجاز المهام والمتابعة (من عبارات محددة داخل عامل التوازن والتواصل)
+  const dependabilityScore = Math.round((((eAnswers['b2']-1)*25) + ((eAnswers['c1']-1)*25)) / 2);
+  let dependabilityLabel;
+  if(dependabilityScore>=75) dependabilityLabel='عالية الاعتمادية';
+  else if(dependabilityScore>=50) dependabilityLabel='اعتمادية جيدة';
+  else if(dependabilityScore>=30) dependabilityLabel='اعتمادية متذبذبة';
+  else dependabilityLabel='اعتمادية منخفضة حالياً';
+
+  // الاستقلالية: مقدار التوجيه الذي يحتاجه المتطوع (من عامل المبادرة)
+  let independenceLabel;
+  if(factorScores.initiative>=75) independenceLabel='مستقل تماماً، قادر على المبادرة وقيادة المهمة';
+  else if(factorScores.initiative>=50) independenceLabel='مستقل في المهام المعتادة، يحتاج توجيهاً بسيطاً في الجديد';
+  else if(factorScores.initiative>=30) independenceLabel='يحتاج متابعة دورية، استقلاليته جزئية';
+  else independenceLabel='يحتاج توجيهاً مستمراً ومتابعة قريبة';
+
+  // توصية أسلوب المتابعة المناسب، مبنية على تقاطع الاعتمادية والاستقلالية
+  let followUpStyle;
+  if(dependabilityScore>=50 && factorScores.initiative>=50) followUpStyle='يمكن منحه استقلالية مع متابعة خفيفة دورية.';
+  else if(dependabilityScore>=50 && factorScores.initiative<50) followUpStyle='موثوق في إنجاز ما يُكلَّف به، لكنه يحتاج تكليفاً واضحاً ومتابعة أقرب في بداية كل مهمة.';
+  else if(dependabilityScore<50 && factorScores.initiative>=50) followUpStyle='لديه مبادرة، لكن يحتاج متابعة أقرب على الالتزام بالمواعيد والمتابعة الإدارية.';
+  else followUpStyle='يحتاج توجيهاً ومتابعة قريبة ومستمرة في الوقت الحالي.';
+
+  // توافق المكتب الحالي مقارنة بأفضل مكتب مناسب، مع إبراز الفجوة عند وضوحها
+  const currentDept = scored.find(d=>d.name===userInfo.office);
+  const currentOfficeFitNote = currentDept ? (currentDept.score+'%') : 'غير محدد';
+  let officeGapNote;
+  if(currentDept && topDept && currentDept.key!==topDept.key){
+    const gap = topDept.score - currentDept.score;
+    if(gap>=20) officeGapNote = `فجوة ملحوظة: مكتبه الحالي (${userInfo.office}) بتوافق ${currentDept.score}%، بينما الأنسب له ${topDept.name} بتوافق ${topDept.score}%. قد يستحق دراسة إسناد بعض المهام من هذا المجال له.`;
+    else officeGapNote = 'الفرق بين مكتبه الحالي والمكتب الأنسب بسيط نسبياً.';
+  } else if(currentDept){
+    officeGapNote = 'يعمل حالياً في المكتب الأعلى توافقاً معه.';
+  } else {
+    officeGapNote = 'لم يُحدَّد مكتبه الحالي ضمن قائمة المكاتب السبعة.';
+  }
+
+
+  sendToSheet({
+    name: userInfo.name,
+    phone: userInfo.phone,
+    office: userInfo.office,
+    typeCode: code,
+    topDept1: scored[0] ? scored[0].name : '',
+    topDept1Score: scored[0] ? scored[0].score : '',
+    topDept2: scored[1] ? scored[1].name : '',
+    topDept2Score: scored[1] ? scored[1].score : '',
+    motivationScore: factorScores.motivation,
+    balanceScore: factorScores.balance,
+    workloadScore: factorScores.workload,
+    communicationScore: factorScores.communication,
+    supportScore: factorScores.support,
+    feedbackScore: factorScores.feedback,
+    initiativeScore: factorScores.initiative,
+    overallScore: overall,
+    verdictLabel: verdictLabel,
+    riskNote: riskNote,
+    adminNote: adminNote,
+    driversNote: driversNote,
+    actionsNote: actionsNote,
+    needsNote: needsNote,
+    dependabilityNote: dependabilityScore + '% - ' + dependabilityLabel,
+    independenceNote: independenceLabel,
+    followUpStyle: followUpStyle,
+    currentOfficeFitNote: currentOfficeFitNote,
+    officeGapNote: officeGapNote
+  });
+}
+
+// ---------- INIT ----------
+renderLikert(document.getElementById('personalityList'), personalityItems, pAnswers, 'p');
+renderSkills();
+renderLikert(document.getElementById('driversList'), driverItems, dAnswers, 'd');
+renderContext();
+renderLikert(document.getElementById('effectivenessList'), effectivenessItems, eAnswers, 'e');
+showScreen('intro');
+</script>
+</body>
+</html>
